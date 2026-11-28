@@ -1,0 +1,9 @@
+﻿global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using QuickBite.Domain.Common;
+global using QuickBite.Domain.Entities;
+global using QuickBite.Domain.Enums;
+global using QuickBite.Infrastructure.Exceptions;
+global using QuickBite.Persistence.Repositories.Interfaces;

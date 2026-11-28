@@ -1,0 +1,5 @@
+name = "architect"
+description = "Define architecture and SQL Server mappings."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Define architecture and SQL Server mappings. Read only relevant files. Do not spawn agents. Edit only assigned files. After two failed fixes, report to Lead."

@@ -1,0 +1,6 @@
+export { MenuPage } from './MenuPage'
+export { ProductPage } from './ProductPage'
+export { CartPage } from './CartPage'
+export { CheckoutPage } from './CheckoutPage'
+export { OrdersPage } from './OrdersPage'
+export { OrderPage } from './OrderPage'

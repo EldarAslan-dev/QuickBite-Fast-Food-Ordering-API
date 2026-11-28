@@ -1,0 +1,76 @@
+﻿@baseUrl = http://localhost:5080
+@customerToken = replace-me
+@adminToken = replace-me
+@orderId = 00000000-0000-0000-0000-000000000000
+@rowVersion = replace-me
+
+### Qeydiyyat
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Example Customer",
+  "email": "customer@example.test",
+  "password": "replace-me"
+}
+
+### Giriş
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.test",
+  "password": "replace-me"
+}
+
+### Aktiv menyu
+GET {{baseUrl}}/api/products
+
+### Sifariş tarixçəsi
+GET {{baseUrl}}/api/orders/my
+Authorization: Bearer {{customerToken}}
+
+### Sifariş detalları
+GET {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{customerToken}}
+
+### Təsdiqlə
+PATCH {{baseUrl}}/api/orders/{{orderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "Confirmed",
+  "rowVersion": "{{rowVersion}}"
+}
+
+### Satış hesabatı
+GET {{baseUrl}}/api/reports/sales
+Authorization: Bearer {{adminToken}}
+
+### Sifariş yarat
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "type": "Delivery",
+  "deliveryAddress": "Bakı",
+  "items": [
+    {
+      "productId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1,
+      "addIngredientIds": [],
+      "removeIngredientIds": []
+    }
+  ]
+}
+
+### Sifarişi ləğv et
+PATCH {{baseUrl}}/api/orders/{{orderId}}/cancel
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rowVersion": "{{rowVersion}}"
+}
