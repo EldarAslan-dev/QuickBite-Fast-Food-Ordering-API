@@ -1,6 +1,6 @@
 <img width="1200" height="310" alt="quickbite-banner" src="https://github.com/user-attachments/assets/4e315134-3b08-4660-8f33-fca2a033c20a" />
 <div align="center">
-  <img src="docs/assets/quickbite-banner.svg" alt="QuickBite — Customize. Order. Manage." width="100%" />
+
 
   <br />
 
